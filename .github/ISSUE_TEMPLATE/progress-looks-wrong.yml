@@ -1,0 +1,79 @@
+name: Progress looks wrong
+description: A challenge shows the wrong progress, the wrong remaining steps, "unknown", or is missing from the list.
+title: "[Progress] <challenge name>: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. KwikLegacy is an alpha tested offline with simulated game data, so live reports like this are the main way wrong progress gets found.
+
+        Before you start: open the Legacy System window, then type `/kl status` and copy the line it prints.
+  - type: input
+    id: challenge
+    attributes:
+      label: Challenge
+      description: The challenge name exactly as Blizzard's Legacy window shows it.
+      placeholder: Experienced Spelunker
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What looks wrong?
+      options:
+        - Progress number or bar is wrong
+        - Remaining steps are wrong
+        - Shows as unknown but the game tracks it
+        - Estimate (~) is far off
+        - Missing from the list
+        - Listed but already earned
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What KwikLegacy shows
+      description: The row text, for example "5/6, missing Shadowfang Keep". A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What Blizzard's panel or your character shows
+      description: What the progress should be, and how you know.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: /kl status output
+      description: Paste the line that `/kl status` prints.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Character details that matter
+      description: For level or profession challenges, the level or skill and rank. Leave out names if you prefer.
+      placeholder: Level 42, Tailoring 288/300
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: KwikLegacy version (from the addon list or zip name) and game client version.
+      placeholder: KwikLegacy 0.1.0-alpha.2, Forever 1.60.1
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: Game language
+      description: Level and skill detection reads English challenge text, so other languages matter.
+      placeholder: enUS
+  - type: markdown
+    attributes:
+      value: |
+        If asked for more data, type `/kl dump`, then `/reload`, and attach `WTF/Account/<account>/SavedVariables/KwikLegacy.lua`. It contains your character's class, level, skill lines and challenge progress, so check it before sharing. Don't attach it unless asked.
