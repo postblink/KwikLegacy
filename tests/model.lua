@@ -22,6 +22,11 @@ a=addon.Rank({{id=6,fraction=1,completed=true,earnedByMe=true},{id=7,fraction=1,
 r=addon.Progress({criteria={{text='Explore Azeroth',completed=true}}},ctx); eq(r.fraction,1); eq(r.remaining,'Complete')
 r=addon.Progress({category=1,description='Reach level 25'},ctx); eq(r.remaining,'Level reached')
 r=addon.Progress({name='Tailoring',description='Reach 150 skill'},ctx); eq(r.remaining,'150/150 skill')
+-- A skill-line name inside a longer word is not that profession: the Leather armor skill is not Leatherworking.
+local armor={classCategory=1, level=43, professions={{skillID=414,name='Leather',rank=1,maxRank=1}}}
+r=addon.Progress({name='Journeyman Leatherworker',description='Reach 150 skill in Leatherworking'},armor); eq(r.source,'unknown'); eq(r.fraction,nil)
+armor.professions[2]={skillID=165,name='Leatherworking',rank=75,maxRank=150}
+r=addon.Progress({name='Journeyman Leatherworker',description='Reach 150 skill in Leatherworking.'},armor); eq(r.fraction,0.5)
 eq(addon.PointsLabel(1),'Awards Point'); eq(addon.PointsLabel(2),'Awards 2 Points')
 eq(addon.PointsLabel(0),''); eq(addon.PointsLabel(nil),''); eq(addon.PointsLabel(1,true),'')
 print('model: PASS')
