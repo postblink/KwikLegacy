@@ -4,6 +4,18 @@ local function clamp(n)
     return math.max(0, math.min(1, n))
 end
 
+-- Plain whole-word search: the Leather armor skill must not match "Leatherworking".
+local function hasWord(text, word)
+    if word == '' then return false end
+    local from = 1
+    while true do
+        local first, last = text:find(word, from, true)
+        if not first then return false end
+        if not text:sub(first - 1, first - 1):find('%a') and not text:sub(last + 1, last + 1):find('%a') then return true end
+        from = first + 1
+    end
+end
+
 function Addon.Progress(challenge, context)
     local criteria = challenge.criteria or {}
     local result = {source = 'unknown', missing = {}, remaining = 'Progress unknown'}
@@ -67,7 +79,7 @@ function Addon.Progress(challenge, context)
         end
         if not found then
             for _, p in ipairs(context.professions or {}) do
-                if p.name and text:lower():find(p.name:lower(), 1, true) then found = p; break end
+                if p.name and hasWord(text:lower(), p.name:lower()) then found = p; break end
             end
         end
         if found and type(found.rank) == 'number' and type(found.maxRank) == 'number' then
